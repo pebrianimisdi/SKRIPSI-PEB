@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Monitoring IoT</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>Sistem Monitoring IoT</h1>
+    <p>Deteksi Tanah Longsor & Notifikasi Bahaya</p>
+  </header>
+
+  <!-- Konten utama -->
+  <main>
+    <section class="card">
+      <h2>Status Sensor</h2>
+      <p id="sensorData">Mengambil data...</p>
+      <button onclick="cekStatus()">🔄 Refresh Data</button>
+    </section>
+
+    <section class="card warning">
+      <h2>⚠ Notifikasi Bahaya</h2>
+      <p id="notif">Belum ada peringatan.</p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Sistem Monitoring IoT</p>
+  </footer>
+
+  <script>
+    // Simulasi data sensor (nanti bisa diganti API dari ESP32 atau server IoT kamu)
+    function cekStatus() {
+      let kelembaban = Math.floor(Math.random() * 100); // 0 - 100%
+      let kemiringan = Math.floor(Math.random() * 45);  // 0 - 45 derajat
+      document.getElementById("sensorData").innerText = 
+        "Kelembaban Tanah: " + kelembaban + "% | Kemiringan: " + kemiringan + "°";
+
+      if (kelembaban > 70 || kemiringan > 30) {
+        document.getElementById("notif").innerText = "🚨 Bahaya terdeteksi!";
+        document.getElementById("notif").style.color = "red";
+      } else {
+        document.getElementById("notif").innerText = "✅ Kondisi Aman";
+        document.getElementById("notif").style.color = "green";
+      }
+    }
+
+    // Panggil saat halaman dibuka
+    cekStatus();
+  </script>
+</body>
+</html>
+
